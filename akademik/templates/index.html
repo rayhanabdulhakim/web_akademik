@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Akademik MongoDB</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background: linear-gradient(to right, #141e30, #243b55);
+            color: white;
+            margin:0;
+            padding:20px;
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:40px;
+        }
+
+        .container{
+            width:95%;
+            margin:auto;
+        }
+
+        .card{
+            background:white;
+            color:black;
+            padding:20px;
+            border-radius:15px;
+            margin-bottom:30px;
+            box-shadow:0px 0px 15px rgba(0,0,0,0.3);
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:15px;
+        }
+
+        table th{
+            background:#243b55;
+            color:white;
+            padding:10px;
+        }
+
+        table td{
+            padding:10px;
+            border-bottom:1px solid #ccc;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+            border-radius:8px;
+            border:1px solid #ccc;
+        }
+
+        button{
+            margin-top:10px;
+            padding:10px 20px;
+            border:none;
+            background:#243b55;
+            color:white;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#141e30;
+        }
+
+        .hapus{
+            background:red;
+            padding:6px 10px;
+            color:white;
+            text-decoration:none;
+            border-radius:5px;
+        }
+
+        .hapus:hover{
+            background:darkred;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>SISTEM AKADEMIK MONGODB</h1>
+
+    <!-- MAHASISWA -->
+    <div class="card">
+        <h2>Data Mahasiswa</h2>
+
+        <form action="/tambah_mahasiswa" method="POST">
+            <input type="text" name="nim" placeholder="NIM" required>
+            <input type="text" name="nama" placeholder="Nama" required>
+            <input type="text" name="jurusan" placeholder="Jurusan" required>
+            <input type="text" name="semester" placeholder="Semester" required>
+            <input type="text" name="alamat" placeholder="Alamat" required>
+
+            <button type="submit">Tambah Mahasiswa</button>
+        </form>
+
+        <table>
+            <tr>
+                <th>NIM</th>
+                <th>Nama</th>
+                <th>Jurusan</th>
+                <th>Semester</th>
+                <th>Alamat</th>
+                <th>Aksi</th>
+            </tr>
+
+            {% for m in mahasiswa %}
+            <tr>
+                <td>{{m.nim}}</td>
+                <td>{{m.nama}}</td>
+                <td>{{m.jurusan}}</td>
+                <td>{{m.semester}}</td>
+                <td>{{m.alamat}}</td>
+
+                <td>
+                    <a class="hapus"
+                       href="/hapus_mahasiswa/{{m.nim}}">
+                       Hapus
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+
+    <!-- DOSEN -->
+    <div class="card">
+        <h2>Data Dosen</h2>
+
+        <form action="/tambah_dosen" method="POST">
+            <input type="text" name="nidn" placeholder="NIDN" required>
+            <input type="text" name="nama" placeholder="Nama" required>
+            <input type="text" name="bidang" placeholder="Bidang" required>
+            <input type="text" name="no_hp" placeholder="No HP" required>
+
+            <button type="submit">Tambah Dosen</button>
+        </form>
+
+        <table>
+            <tr>
+                <th>NIDN</th>
+                <th>Nama</th>
+                <th>Bidang</th>
+                <th>No HP</th>
+                <th>Aksi</th>
+            </tr>
+
+            {% for d in dosen %}
+            <tr>
+                <td>{{d.nidn}}</td>
+                <td>{{d.nama}}</td>
+                <td>{{d.bidang}}</td>
+                <td>{{d.no_hp}}</td>
+
+                <td>
+                    <a class="hapus"
+                       href="/hapus_dosen/{{d.nidn}}">
+                       Hapus
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+
+    <!-- MATAKULIAH -->
+    <div class="card">
+        <h2>Data Mata Kuliah</h2>
+
+        <form action="/tambah_matakuliah" method="POST">
+            <input type="text" name="kode_mk" placeholder="Kode MK" required>
+            <input type="text" name="nama_mk" placeholder="Nama Mata Kuliah" required>
+            <input type="text" name="sks" placeholder="SKS" required>
+
+            <button type="submit">Tambah Mata Kuliah</button>
+        </form>
+
+        <table>
+            <tr>
+                <th>Kode MK</th>
+                <th>Nama MK</th>
+                <th>SKS</th>
+                <th>Aksi</th>
+            </tr>
+
+            {% for mk in matakuliah %}
+            <tr>
+                <td>{{mk.kode_mk}}</td>
+                <td>{{mk.nama_mk}}</td>
+                <td>{{mk.sks}}</td>
+
+                <td>
+                    <a class="hapus"
+                       href="/hapus_matakuliah/{{mk.kode_mk}}">
+                       Hapus
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+
+    <!-- KELAS -->
+    <div class="card">
+        <h2>Data Kelas</h2>
+
+        <form action="/tambah_kelas" method="POST">
+            <input type="text" name="kode_kelas" placeholder="Kode Kelas" required>
+            <input type="text" name="nama_kelas" placeholder="Nama Kelas" required>
+            <input type="text" name="kapasitas" placeholder="Kapasitas" required>
+
+            <button type="submit">Tambah Kelas</button>
+        </form>
+
+        <table>
+            <tr>
+                <th>Kode Kelas</th>
+                <th>Nama Kelas</th>
+                <th>Kapasitas</th>
+                <th>Aksi</th>
+            </tr>
+
+            {% for k in kelas %}
+            <tr>
+                <td>{{k.kode_kelas}}</td>
+                <td>{{k.nama_kelas}}</td>
+                <td>{{k.kapasitas}}</td>
+
+                <td>
+                    <a class="hapus"
+                       href="/hapus_kelas/{{k.kode_kelas}}">
+                       Hapus
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+
+    <!-- JADWAL -->
+    <div class="card">
+        <h2>Data Jadwal</h2>
+
+        <form action="/tambah_jadwal" method="POST">
+            <input type="text" name="hari" placeholder="Hari" required>
+            <input type="text" name="jam" placeholder="Jam" required>
+            <input type="text" name="matakuliah" placeholder="Mata Kuliah" required>
+            <input type="text" name="dosen" placeholder="Dosen" required>
+            <input type="text" name="kelas" placeholder="Kelas" required>
+
+            <button type="submit">Tambah Jadwal</button>
+        </form>
+
+        <table>
+            <tr>
+                <th>Hari</th>
+                <th>Jam</th>
+                <th>Mata Kuliah</th>
+                <th>Dosen</th>
+                <th>Kelas</th>
+                <th>Aksi</th>
+            </tr>
+
+            {% for j in jadwal %}
+            <tr>
+                <td>{{j.hari}}</td>
+                <td>{{j.jam}}</td>
+                <td>{{j.matakuliah}}</td>
+                <td>{{j.dosen}}</td>
+                <td>{{j.kelas}}</td>
+
+                <td>
+                    <a class="hapus"
+                       href="/hapus_jadwal/{{j.hari}}">
+                       Hapus
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>
